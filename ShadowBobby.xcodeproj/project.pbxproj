@@ -11,6 +11,11 @@
 		AA0001000000000000000020 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001000000000000000009 /* ContentView.swift */; };
 		AA0001000000000000000021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000100000000000000000A /* Assets.xcassets */; };
 		AA0001000000000000000022 /* ShadowBobbyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000100000000000000000D /* ShadowBobbyTests.swift */; };
+		AA0001000000000000000024 /* ReceiptModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001000000000000000023 /* ReceiptModels.swift */; };
+		AA0001000000000000000026 /* ReceiptOCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001000000000000000025 /* ReceiptOCRService.swift */; };
+		AA0001000000000000000028 /* ReceiptParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001000000000000000027 /* ReceiptParser.swift */; };
+		AA000100000000000000002A /* ReceiptScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001000000000000000029 /* ReceiptScannerView.swift */; };
+		AA000100000000000000002C /* ReceiptResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000100000000000000002B /* ReceiptResultView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -21,6 +26,11 @@
 		AA000100000000000000000B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA000100000000000000000D /* ShadowBobbyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShadowBobbyTests.swift; sourceTree = "<group>"; };
 		AA000100000000000000000F /* ShadowBobbyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShadowBobbyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0001000000000000000023 /* ReceiptModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptModels.swift; sourceTree = "<group>"; };
+		AA0001000000000000000025 /* ReceiptOCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptOCRService.swift; sourceTree = "<group>"; };
+		AA0001000000000000000027 /* ReceiptParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptParser.swift; sourceTree = "<group>"; };
+		AA0001000000000000000029 /* ReceiptScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptScannerView.swift; sourceTree = "<group>"; };
+		AA000100000000000000002B /* ReceiptResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptResultView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -64,6 +74,11 @@
 			children = (
 				AA0001000000000000000008 /* ShadowBobbyApp.swift */,
 				AA0001000000000000000009 /* ContentView.swift */,
+				AA0001000000000000000023 /* ReceiptModels.swift */,
+				AA0001000000000000000025 /* ReceiptOCRService.swift */,
+				AA0001000000000000000027 /* ReceiptParser.swift */,
+				AA0001000000000000000029 /* ReceiptScannerView.swift */,
+				AA000100000000000000002B /* ReceiptResultView.swift */,
 				AA000100000000000000000A /* Assets.xcassets */,
 				AA000100000000000000000B /* Info.plist */,
 			);
@@ -178,6 +193,11 @@
 			files = (
 				AA0001000000000000000020 /* ContentView.swift in Sources */,
 				AA000100000000000000001F /* ShadowBobbyApp.swift in Sources */,
+				AA0001000000000000000024 /* ReceiptModels.swift in Sources */,
+				AA0001000000000000000026 /* ReceiptOCRService.swift in Sources */,
+				AA0001000000000000000028 /* ReceiptParser.swift in Sources */,
+				AA000100000000000000002A /* ReceiptScannerView.swift in Sources */,
+				AA000100000000000000002C /* ReceiptResultView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
