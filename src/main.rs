@@ -79,6 +79,13 @@ struct Args {
 // ─── entry point ─────────────────────────────────────────────────────────────
 
 fn main() -> Result<()> {
+    // Install ring as the rustls crypto provider before any TLS calls.
+    // Required when multiple providers are present (e.g. aws-lc-rs pulled in
+    // by a transitive dependency alongside ring).
+    rustls::crypto::ring::default_provider()
+        .install_default()
+        .ok(); // ok() — ignore if already installed in tests
+
     let args = Args::parse();
 
     // Initialise tracing before anything else.

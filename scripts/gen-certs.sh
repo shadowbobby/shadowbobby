@@ -35,9 +35,11 @@ openssl req -new -key proxy.key -out proxy.csr \
     -subj "/CN=proxy/O=mtls-sni-proxy"
 
 # Proxy cert needs both server auth (for incoming) and client auth (for outgoing).
+# The wildcard *.internal lets the proxy serve any backend SNI under .internal
+# without needing per-vhost certificates in test environments.
 cat > proxy-ext.cnf <<'EOF'
 [ext]
-subjectAltName = DNS:proxy,DNS:localhost,IP:127.0.0.1
+subjectAltName = DNS:proxy,DNS:localhost,DNS:*.internal,DNS:backend.internal,IP:127.0.0.1
 extendedKeyUsage = serverAuth, clientAuth
 keyUsage = digitalSignature
 EOF
