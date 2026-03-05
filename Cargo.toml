@@ -1,0 +1,65 @@
+[package]
+name = "mtls-sni-proxy"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance mTLS proxy with SNI-based DNS routing"
+license = "MIT"
+
+[[bin]]
+name = "mtls-sni-proxy"
+path = "src/main.rs"
+
+[features]
+default = []
+# Enable io_uring-based accept loop for lower syscall overhead (Linux 5.1+)
+io-uring = ["tokio-uring"]
+
+[dependencies]
+# Async runtime — multi-threaded work-stealing
+tokio = { version = "1", features = [
+    "rt-multi-thread", "net", "io-util", "sync", "time",
+    "signal", "macros", "fs",
+] }
+
+# TLS — pure Rust, no OpenSSL linking overhead
+rustls            = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pemfile    = "2"
+tokio-rustls      = "0.26"
+rustls-pki-types  = "1"
+
+# Async DNS with caching
+hickory-resolver = { version = "0.24", features = ["tokio-runtime"] }
+
+# Config / CLI
+clap  = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+toml  = "0.8"
+
+# Observability
+tracing            = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Low-level sockets (SO_REUSEPORT, keepalive, nodelay)
+socket2 = { version = "0.5", features = ["all"] }
+
+# Shared state
+dashmap  = "6"
+arc-swap = "1"
+
+# Error handling
+anyhow    = "1"
+thiserror = "1"
+
+# Metrics (Prometheus-compatible)
+metrics            = "0.23"
+metrics-exporter-prometheus = "0.15"
+
+# io_uring optional — provides kernel-bypass-like batched syscalls
+tokio-uring = { version = "0.5", optional = true }
+
+[profile.release]
+opt-level     = 3
+lto           = "fat"
+codegen-units = 1
+panic         = "abort"
+strip         = "symbols"

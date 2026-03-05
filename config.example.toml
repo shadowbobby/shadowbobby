@@ -1,0 +1,102 @@
+# ─── mtls-sni-proxy example configuration ────────────────────────────────────
+#
+# Copy to config.toml and adjust paths/values for your environment.
+# Run with:  mtls-sni-proxy --config config.toml
+
+# ─────────────────────────────────────────────────────────────────────────────
+[listener]
+# Address + port to accept incoming mTLS connections on.
+addr = "0.0.0.0:8443"
+
+# Worker threads.  Defaults to the number of logical CPUs.
+# worker_threads = 8
+
+# TCP accept backlog depth.
+backlog = 4096
+
+# SO_REUSEPORT: each worker thread binds its own accept queue —
+# the kernel distributes new connections across threads without a mutex.
+reuse_port = true
+
+# TCP keepalive (seconds).  0 = disabled.
+tcp_keepalive_secs = 60
+
+# Disable Nagle's algorithm — important for low-latency RPC workloads.
+tcp_nodelay = true
+
+# ─────────────────────────────────────────────────────────────────────────────
+[tls]
+# Proxy certificate chain (PEM, may contain intermediates).
+cert_file  = "certs/proxy.crt"
+
+# Proxy private key (PEM, PKCS#8 or SEC1).
+key_file   = "certs/proxy.key"
+
+# CA that signed client certificates — used for inbound mTLS verification.
+client_ca_file = "certs/ca.crt"
+
+# CA that signed backend server certificates (defaults to client_ca_file).
+# backend_ca_file = "certs/backend-ca.crt"
+
+# Require clients to present a certificate (true = mutual TLS).
+require_client_auth = true
+
+# Minimum TLS version: "1.2" or "1.3".
+min_tls_version = "1.2"
+
+# ── Per-virtual-host certificates (optional) ─────────────────────────────────
+# When a client presents SNI "api.internal" the proxy uses this cert instead.
+# [tls.virtual_hosts."api.internal"]
+# cert_file = "certs/api.internal.crt"
+# key_file  = "certs/api.internal.key"
+
+# ─────────────────────────────────────────────────────────────────────────────
+[dns]
+# Custom DNS resolver.  Omit to use the system resolver (/etc/resolv.conf).
+# resolver_addr = "10.0.0.10:53"
+
+# Override all record TTLs with this value (seconds).  0 = honour DNS TTL.
+override_ttl_secs = 0
+
+# Minimum TTL to honour (prevents very-short TTLs from hammering DNS).
+min_ttl_secs = 5
+
+# Maximum entries in the in-process DNS cache.
+cache_capacity = 8192
+
+# Default port to connect to on the resolved backend.
+backend_port = 8443
+
+# Optional prefix/suffix applied to the SNI before DNS lookup:
+#   lookup_name = "{prefix}{sni}{suffix}"
+#
+# Examples:
+#   sni="svc1.internal", suffix=".cluster.local"  → DNS query for "svc1.internal.cluster.local"
+#   sni="svc1",          suffix=".internal"        → DNS query for "svc1.internal"
+#
+# lookup_prefix = ""
+# lookup_suffix = ".cluster.local"
+
+# ─────────────────────────────────────────────────────────────────────────────
+[proxy]
+# Timeout for TCP + TLS to the backend (milliseconds).
+connect_timeout_ms = 5000
+
+# Close connections idle for this many seconds.
+idle_timeout_secs = 300
+
+# Per-direction I/O buffer size (bytes).  64 KiB is optimal for most NICs.
+buffer_size = 65536
+
+# Maximum simultaneous connections.  0 = unlimited.
+max_connections = 0
+
+# Prometheus metrics HTTP endpoint.  Omit to disable.
+# metrics_addr = "0.0.0.0:9090"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Static routes override DNS for specific SNI names.
+# Format:  "sni-hostname" = "backend-ip:port"
+# [static_routes]
+# "local-svc.internal" = "127.0.0.1:8080"
+# "override.example.com" = "10.0.1.42:8443"
